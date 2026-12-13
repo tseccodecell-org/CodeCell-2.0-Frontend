@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Inter, Orbitron, Poppins } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Orbitron, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -17,10 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
 const orbitron = Orbitron({

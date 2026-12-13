@@ -16,7 +16,7 @@ export default function AuthStatus({ accent = "#4BE2C4" }: { accent?: string }) 
     return (
       <button
         onClick={() => (window.location.href = LOGIN_URL)}
-        className="rounded-full border px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer hover:bg-white/5"
+        className="cursor-target rounded-full border px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer hover:bg-white/5"
         style={{ borderColor: accent, color: accent }}
       >
         Login
@@ -28,7 +28,7 @@ export default function AuthStatus({ accent = "#4BE2C4" }: { accent?: string }) 
     <div className="flex items-center gap-2">
       <Link
         href="/events/weekly-challenges/leaderboard/weekly"
-        className="flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide transition-all hover:scale-[1.02] cursor-pointer"
+        className="cursor-target flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wide transition-all hover:scale-[1.02] cursor-pointer"
         style={{ borderColor: `${accent}65`, color: accent, background: `${accent}15` }}
         title="View Leaderboard"
       >
@@ -45,7 +45,7 @@ export default function AuthStatus({ accent = "#4BE2C4" }: { accent?: string }) 
       <button
         onClick={() => logout()}
         title="Log out"
-        className="rounded-full border border-white/10 p-2 text-[#8A8880] transition-colors hover:border-[#E2574C]/40 hover:text-[#E2574C] cursor-pointer"
+        className="cursor-target rounded-full border border-white/10 p-2 text-[#8A8880] transition-colors hover:border-[#E2574C]/40 hover:text-[#E2574C] cursor-pointer"
       >
         <LogOut size={13} />
       </button>

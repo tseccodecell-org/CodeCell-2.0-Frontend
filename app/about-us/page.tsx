@@ -489,7 +489,7 @@ function CrewCarousel() {
                     }
                   : undefined
               }
-              className={`${orbitron.className} relative px-3 sm:px-4 py-2 text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-300 border rounded-sm whitespace-nowrap ${
+              className={`${orbitron.className} cursor-target relative px-3 sm:px-4 py-2 text-[10px] sm:text-xs uppercase tracking-wider transition-all duration-300 border rounded-sm whitespace-nowrap ${
                 isActive
                   ? "scale-105"
                   : "border-[#333] text-[#888] hover:border-[#555] hover:text-[#ccc] hover:scale-[1.02]"
@@ -554,7 +554,7 @@ function CrewCarousel() {
                           }
                           className={`flex items-center gap-1.5 font-mono text-[9px] px-3 py-1.5 rounded-sm bg-[#0D0D0D]/90 border border-[#2E2E2E] transition-colors z-20 ${
                             member.github
-                              ? "text-[#4BE2C4] hover:border-[#4BE2C4]"
+                              ? "cursor-target text-[#4BE2C4] hover:border-[#4BE2C4]"
                               : "text-[#8A8880] opacity-50 cursor-default"
                           }`}
                         >
@@ -571,7 +571,7 @@ function CrewCarousel() {
                           }
                           className={`flex items-center gap-1.5 font-mono text-[9px] px-3 py-1.5 rounded-sm bg-[#0D0D0D]/90 border border-[#2E2E2E] transition-colors z-20 ${
                             member.linkedin
-                              ? "text-[#E8FF00] hover:border-[#E8FF00]"
+                              ? "cursor-target text-[#E8FF00] hover:border-[#E8FF00]"
                               : "text-[#8A8880] opacity-50 cursor-default"
                           }`}
                         >
@@ -610,14 +610,14 @@ function CrewCarousel() {
         <button
           onClick={handlePrev}
           aria-label="Scroll left"
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#111] border border-[#333] items-center justify-center text-[#888] hover:text-[#E8FF00] hover:border-[#E8FF00] transition-all z-10 hidden md:flex opacity-40 group-hover:opacity-100 shadow-[0_0_15px_rgba(0,0,0,0.8)]"
+          className="cursor-target absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#111] border border-[#333] items-center justify-center text-[#888] hover:text-[#E8FF00] hover:border-[#E8FF00] transition-all z-10 hidden md:flex opacity-40 group-hover:opacity-100 shadow-[0_0_15px_rgba(0,0,0,0.8)]"
         >
           <ChevronLeft size={18} />
         </button>
         <button
           onClick={handleNext}
           aria-label="Scroll right"
-          className="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#111] border border-[#333] items-center justify-center text-[#888] hover:text-[#4BE2C4] hover:border-[#4BE2C4] transition-all z-10 hidden md:flex opacity-40 group-hover:opacity-100 shadow-[0_0_15px_rgba(0,0,0,0.8)]"
+          className="cursor-target absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#111] border border-[#333] items-center justify-center text-[#888] hover:text-[#4BE2C4] hover:border-[#4BE2C4] transition-all z-10 hidden md:flex opacity-40 group-hover:opacity-100 shadow-[0_0_15px_rgba(0,0,0,0.8)]"
         >
           <ChevronRight size={18} />
         </button>
@@ -658,7 +658,7 @@ export default function AboutUsPage() {
             </div>
             <Link
               href="/events/weekly-challenges/leaderboard/weekly"
-              className={`${orbitron.className} group inline-flex items-center gap-2 mt-10 text-xs tracking-widest text-[#4BE2C4] hover:text-[#E8FF00] transition-colors duration-300`}
+              className={`${orbitron.className} cursor-target group inline-flex items-center gap-2 mt-10 text-xs tracking-widest text-[#4BE2C4] hover:text-[#E8FF00] transition-colors duration-300`}
             >
               ENTER SANDBOX
               <span className="transition-transform duration-300 group-hover:translate-x-1">

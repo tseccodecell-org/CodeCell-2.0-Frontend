@@ -187,7 +187,7 @@ export default function LandingPage() {
             </p>
           </Reveal>
           <Reveal>
-            <Link href="/events/tsec-hacks" className={styles.hackFeature}>
+            <Link href="/events/tsec-hacks" className={`${styles.hackFeature} cursor-target`}>
               <div className={styles.hackCopy}>
                 <span className={styles.hackBadge}>THE NEXT BIG THING</span>
                 <h3>
@@ -230,7 +230,7 @@ export default function LandingPage() {
           </Reveal>
           <div className={styles.secondaryEvents}>
             <Reveal>
-              <Link href={challengeHref} className={styles.challengeCard}>
+              <Link href={challengeHref} className={`${styles.challengeCard} cursor-target`}>
                 <div className={styles.eventCardTop}>
                   <span className={styles.eyebrow}>
                     A LITTLE BETTER. EVERY WEEK.
@@ -262,7 +262,7 @@ export default function LandingPage() {
               </Link>
             </Reveal>
             <Reveal>
-              <Link href="/events/mini-event" className={styles.workshopCard}>
+              <Link href="/events/mini-event" className={`${styles.workshopCard} cursor-target`}>
                 <div className={styles.eventCardTop}>
                   <span className={styles.eyebrow}>
                     SMALL SESSIONS. BIG POSSIBILITIES.
@@ -304,6 +304,7 @@ export default function LandingPage() {
             </div>
             <div className={styles.galleryControls}>
               <button
+                className="cursor-target"
                 aria-label="Previous event photos"
                 onClick={() =>
                   gallery.current?.scrollBy({
@@ -315,6 +316,7 @@ export default function LandingPage() {
                 <ArrowLeft size={20} />
               </button>
               <button
+                className="cursor-target"
                 aria-label="Next event photos"
                 onClick={() =>
                   gallery.current?.scrollBy({
@@ -330,7 +332,7 @@ export default function LandingPage() {
           <div className={styles.galleryTrack} ref={gallery}>
             {photos.map((photo, i) => (
               <button
-                className={styles.galleryPhoto}
+                className={`${styles.galleryPhoto} cursor-target`}
                 key={photo}
                 onClick={() => setGalleryIndex(i)}
                 aria-label={`Open TSEC Hacks photo ${i + 1} of ${photos.length}`}
@@ -404,7 +406,7 @@ export default function LandingPage() {
               <br />
               <span>We&apos;ll bring the people.</span>
             </h2>
-            <Link href="/events/tsec-hacks" className={styles.finalButton}>
+            <Link href="/events/tsec-hacks" className={`${styles.finalButton} cursor-target`}>
               See you at TSEC Hacks <ArrowUpRight size={24} />
             </Link>
           </Reveal>

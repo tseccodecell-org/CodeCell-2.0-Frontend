@@ -125,7 +125,7 @@ export function GlassCard({
 
 export function HexButton({ href, label = "CRUSH CHALLENGES" }: { href: string; label?: string }) {
   return (
-    <Link href={href} className="relative group block w-fit">
+    <Link href={href} className="cursor-target relative group block w-fit">
       <div
         className="relative bg-transparent p-[1.5px] drop-shadow-[0_0_15px_rgba(75,226,196,0.35)] transition-all duration-300 group-hover:drop-shadow-[0_0_25px_rgba(232,255,0,0.45)]"
         style={{
@@ -169,7 +169,7 @@ export function PremiumFaq({ faqs }: { faqs: FaqItem[] }) {
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left group"
+                className="cursor-target w-full flex items-center justify-between gap-4 p-5 md:p-6 text-left group"
                 aria-expanded={isOpen}
               >
                 <div className="flex items-start gap-4 min-w-0">

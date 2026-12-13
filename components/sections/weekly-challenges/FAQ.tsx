@@ -64,7 +64,7 @@ export function FAQ() {
                 />
 
                 <button 
-                  className="w-full px-6 md:px-8 py-6 text-left flex justify-between items-center group"
+                  className="cursor-target w-full px-6 md:px-8 py-6 text-left flex justify-between items-center group"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                 >
                   <div className="flex items-center gap-4 md:gap-6">

@@ -144,7 +144,7 @@ export default function WeekPage() {
 
       <button
         onClick={() => router.push("/events/weekly-challenges/timeline")}
-        className="flex items-center gap-2 font-mono text-xs text-[#8B93A7] hover:text-[#D9A404] transition-colors mb-8 relative z-10"
+        className="cursor-target flex items-center gap-2 font-mono text-xs text-[#8B93A7] hover:text-[#D9A404] transition-colors mb-8 relative z-10"
       >
         <ChevronLeft size={14} />
         BACK TO TIMELINE
@@ -186,7 +186,7 @@ export default function WeekPage() {
           <button
             key={problem.problemId}
             onClick={() => router.push(`/events/weekly-challenges/solve/${problem.problemId}`)}
-            className="group flex items-center gap-5 border-t border-[#1a1c24] bg-[#0b0d13] hover:bg-[#101219] px-6 py-5 text-left transition-colors"
+            className="cursor-target group flex items-center gap-5 border-t border-[#1a1c24] bg-[#0b0d13] hover:bg-[#101219] px-6 py-5 text-left transition-colors"
           >
             <span className="font-mono text-xs w-6 flex items-center">
               {problem.solved ? (

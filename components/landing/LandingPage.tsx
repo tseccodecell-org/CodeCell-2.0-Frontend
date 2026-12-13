@@ -45,6 +45,7 @@ const sponsors = [
   ["wolfram-language-text-logo", "Wolfram Language"],
 ];
 
+
 function Reveal({
   children,
   className = "",
@@ -53,19 +54,22 @@ function Reveal({
   className?: string;
 }) {
   const reduced = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={false}
-      whileInView={reduced ? undefined : { opacity: [0.3, 1], y: [24, 0] }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={reduced ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>
   );
 }
-
 export default function LandingPage() {
   const { isAuthenticated } = useAuth();
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
@@ -144,11 +148,22 @@ export default function LandingPage() {
               ["10+", "Events hosted"],
               ["20+", "Hackathons & seminars"],
               ["6,000+", "Registrations"],
-            ].map(([value, label]) => (
-              <div key={label}>
+            ].map(([value, label], index) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ y: -4 }}
+              >
                 <strong>{value}</strong>
                 <span>{label}</span>
-              </div>
+              </motion.div>
             ))}
           </Reveal>
         </section>

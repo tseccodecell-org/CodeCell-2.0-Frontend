@@ -4,6 +4,16 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  async redirects() {
+    return [
+      {
+        // TSEC Hacks has its own site. Every link to the old page (events menu, landing page buttons, bookmarks) goes there.
+        source: "/events/tsec-hacks",
+        destination: "https://tsechacks.tseccodecell.com",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

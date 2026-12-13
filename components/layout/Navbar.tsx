@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import AuthStatus from "@/components/layout/AuthStatus";
+import heroStyles from "@/components/landing/hero.module.css";
 
 interface NavItem {
   label: string;
@@ -89,14 +90,14 @@ export default function Navbar() {
       <header
         className="sticky top-0 left-0 z-50 w-full border-b border-[#4BE2C4]/15 navbar-grid-bg"
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
+        <div className={`mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12 ${pathname === "/" ? heroStyles.desktopFrame : ""}`}>
           {/* =====================================
               LOGO / BRAND
           ===================================== */}
           <div className="flex-1">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-mono text-sm tracking-[0.18em] font-bold text-[#F0EDE6] transition-colors duration-200 group"
+              className="cursor-target inline-flex items-center gap-2 font-mono text-sm tracking-[0.18em] font-bold text-[#F0EDE6] transition-colors duration-200 group"
             >
               <div className="w-6 h-6 relative neon-glow-cyan">
                 <Image
@@ -138,6 +139,7 @@ export default function Navbar() {
                       href={item.href}
                       onClick={() => setActiveDropdown(null)}
                       className={`
+                        cursor-target
                         flex
                         items-center
                         gap-1
@@ -198,6 +200,7 @@ export default function Navbar() {
                               href={subItem.href}
                               onClick={() => setActiveDropdown(null)}
                               className={`
+                                cursor-target
                                 px-4
                                 py-2.5
                                 text-xs
@@ -229,6 +232,7 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   className={`
+                    cursor-target
                     relative
                     py-2
                     font-mono

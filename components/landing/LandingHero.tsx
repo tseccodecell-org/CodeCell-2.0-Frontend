@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import HoverGridCanvas from "./HoverGridCanvas";
+import VariableProximity, { ProximityLine } from "./VariableProximity";
 import styles from "./hero.module.css";
 
 const heroPhrases = [
@@ -90,8 +91,8 @@ export default function LandingHero({
       <div className={styles.backlight} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <h1 id="hero-heading">
-            Big ideas.
+          <VariableProximity id="hero-heading" label={`Big ideas. ${activePhrase}`} surfaceRef={heroRef}>
+            <ProximityLine text="Big ideas." />
             <span className={styles.phraseViewport}>
               <AnimatePresence initial={false}>
                 <motion.span
@@ -105,21 +106,21 @@ export default function LandingHero({
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  {activePhrase}
+                  <ProximityLine text={activePhrase} />
                 </motion.span>
               </AnimatePresence>
             </span>
-          </h1>
+          </VariableProximity>
           <p className={styles.description}>
             A community for curious minds and ambitious builders. Learn by
             doing, find your people, and turn your next what if into something
             real.
           </p>
           <div className={styles.actions}>
-            <Link href="/events/tsec-hacks" className={styles.primary}>
+            <Link href="/events/tsec-hacks" className={`${styles.primary} cursor-target`}>
               Explore TSEC Hacks <ArrowUpRight size={18} />
             </Link>
-            <Link href={challengeHref} className={styles.secondary}>
+            <Link href={challengeHref} className={`${styles.secondary} cursor-target`}>
               {isAuthenticated ? "Your timeline" : "Weekly challenges"}
               <ArrowRight size={18} />
             </Link>

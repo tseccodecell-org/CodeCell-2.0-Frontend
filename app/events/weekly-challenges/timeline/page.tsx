@@ -101,7 +101,7 @@ const Page = () => {
 
           <Link
             href="/events/finale"
-            className="border border-[#D9A404]/40 border-t-2 border-t-[#D9A404] bg-[#0b0d13] p-5 flex items-center gap-4 transition-colors hover:bg-[#111420] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9A404]"
+            className="cursor-target border border-[#D9A404]/40 border-t-2 border-t-[#D9A404] bg-[#0b0d13] p-5 flex items-center gap-4 transition-colors hover:bg-[#111420] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9A404]"
             style={{ boxShadow: "0 0 18px rgba(217,167,4,0.12)" }}
           >
             <div
@@ -134,7 +134,7 @@ const Page = () => {
       <div className="fixed bottom-6 right-6 z-50">
         <a
           href="/download"
-          className="relative flex items-center gap-2.5 px-5 py-3.5 rounded-full text-xs font-mono font-black uppercase tracking-wider text-[#06070B] transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-[0_0_30px_rgba(217,167,4,0.6)] hover:shadow-[0_0_45px_rgba(217,167,4,0.9)] ring-2 ring-[#F5C451]/50 animate-pulse"
+          className="cursor-target relative flex items-center gap-2.5 px-5 py-3.5 rounded-full text-xs font-mono font-black uppercase tracking-wider text-[#06070B] transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-[0_0_30px_rgba(217,167,4,0.6)] hover:shadow-[0_0_45px_rgba(217,167,4,0.9)] ring-2 ring-[#F5C451]/50 animate-pulse"
           style={{
             background: "linear-gradient(180deg, #F5C451 0%, #D97706 100%)",
           }}

@@ -252,7 +252,7 @@ export default function WeeklyTimeline() {
                   {isLive && (
                     <button
                       onClick={() => router.push(`/events/weekly-challenges/week/${week.weekId}`)}
-                      className="w-full py-3 rounded-full text-[#06070B] font-mono text-xs font-black tracking-[0.08em] uppercase cursor-pointer flex items-center justify-center gap-2 group/btn"
+                      className="cursor-target w-full py-3 rounded-full text-[#06070B] font-mono text-xs font-black tracking-[0.08em] uppercase cursor-pointer flex items-center justify-center gap-2 group/btn"
                       style={{
                         background: "linear-gradient(180deg, #F5C451 0%, #D97706 100%)",
                         boxShadow: "0 0 18px rgba(217,167,4,0.25)",
@@ -266,7 +266,7 @@ export default function WeeklyTimeline() {
                   {isDone && (
                     <button
                       onClick={() => router.push(`/events/weekly-challenges/week/${week.weekId}`)}
-                      className="w-full py-3 rounded-full border border-[#3a3320] bg-[#0d0f14] text-[#D9A404] hover:border-[#D9A404] font-mono text-xs font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer flex items-center justify-center gap-2"
+                      className="cursor-target w-full py-3 rounded-full border border-[#3a3320] bg-[#0d0f14] text-[#D9A404] hover:border-[#D9A404] font-mono text-xs font-bold tracking-[0.08em] uppercase transition-colors cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>VIEW MATCH ARCHIVE</span>
                       <ArrowRight size={14} />

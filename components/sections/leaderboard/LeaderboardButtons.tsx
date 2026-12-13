@@ -6,7 +6,7 @@ import { CalendarDays, Trophy, ArrowRight } from "lucide-react";
 export default function LeaderboardButtons() {
   return (
     <div className="flex flex-col sm:flex-row gap-3">
-      <Link href="/events/weekly-challenges/leaderboard/weekly" className="group">
+      <Link href="/events/weekly-challenges/leaderboard/weekly" className="cursor-target group">
         <div className="flex items-center gap-3 rounded-full border border-[#3a3320] bg-[#0d0f14] px-4 py-2.5 hover:border-[#D9A404] transition-colors">
           <span className="flex items-center justify-center w-7 h-7 rounded-full bg-[#1a1710] text-[#D9A404]">
             <CalendarDays size={14} />
@@ -26,7 +26,7 @@ export default function LeaderboardButtons() {
         </div>
       </Link>
 
-      <Link href="/events/weekly-challenges/leaderboard/season" className="group">
+      <Link href="/events/weekly-challenges/leaderboard/season" className="cursor-target group">
         <div
           className="flex items-center gap-3 rounded-full px-4 py-2.5 border border-transparent"
           style={{

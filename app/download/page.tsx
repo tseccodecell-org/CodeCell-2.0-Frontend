@@ -69,7 +69,7 @@ export default function SetupGuide() {
         <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl">
           <button
             onClick={() => setActiveTab('windows')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
+            className={`cursor-target flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
               activeTab === 'windows'
                 ? 'bg-gradient-to-b from-[var(--color-gold)] to-[var(--color-gold-glow)] text-[var(--color-bg)] font-semibold shadow-[0_0_18px_rgba(212,175,55,0.28)]'
                 : 'text-[var(--color-text-mid)] hover:text-[var(--color-text-hi)] hover:bg-[var(--color-surface-2)]'
@@ -81,7 +81,7 @@ export default function SetupGuide() {
 
           <button
             onClick={() => setActiveTab('macos')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
+            className={`cursor-target flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
               activeTab === 'macos'
                 ? 'bg-gradient-to-b from-[var(--color-gold)] to-[var(--color-gold-glow)] text-[var(--color-bg)] font-semibold shadow-[0_0_18px_rgba(212,175,55,0.28)]'
                 : 'text-[var(--color-text-mid)] hover:text-[var(--color-text-hi)] hover:bg-[var(--color-surface-2)]'
@@ -93,7 +93,7 @@ export default function SetupGuide() {
 
           <button
             onClick={() => setActiveTab('testing')}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
+            className={`cursor-target flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-mono tracking-wide transition-all ${
               activeTab === 'testing'
                 ? 'bg-[var(--color-cyan)] text-[var(--color-bg)] font-semibold shadow-[0_0_18px_rgba(75,226,196,0.25)]'
                 : 'text-[var(--color-text-mid)] hover:text-[var(--color-text-hi)] hover:bg-[var(--color-surface-2)]'
@@ -137,7 +137,7 @@ export default function SetupGuide() {
                 <div>
                   <a
                     href={SETUP_DOWNLOAD_URL}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-b from-[var(--color-gold)] to-[var(--color-gold-glow)] hover:brightness-110 text-[var(--color-bg)] rounded-lg text-xs font-mono font-semibold tracking-wide transition-all shadow-[0_0_18px_rgba(212,175,55,0.28)]"
+                    className="cursor-target inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-b from-[var(--color-gold)] to-[var(--color-gold-glow)] hover:brightness-110 text-[var(--color-bg)] rounded-lg text-xs font-mono font-semibold tracking-wide transition-all shadow-[0_0_18px_rgba(212,175,55,0.28)]"
                   >
                     <Download className="w-4 h-4" /> Download CodeCellSetup-v1.0.0.exe
                   </a>
@@ -641,7 +641,7 @@ brew services list`}
               <div className="pt-4 border-t border-[var(--color-border)] flex justify-end">
                 <a
                   href="/events/weekly-challenges/timeline"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[var(--color-cyan)] hover:brightness-110 text-[var(--color-bg)] font-mono font-semibold tracking-wide rounded-xl shadow-[0_0_18px_rgba(75,226,196,0.25)] transition-all text-sm group"
+                  className="cursor-target w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[var(--color-cyan)] hover:brightness-110 text-[var(--color-bg)] font-mono font-semibold tracking-wide rounded-xl shadow-[0_0_18px_rgba(75,226,196,0.25)] transition-all text-sm group"
                 >
                   Proceed to Test Week Platform
                   <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

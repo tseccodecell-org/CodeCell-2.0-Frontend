@@ -95,10 +95,42 @@
   top: 0;
   display: inline-block;
   will-change: transform, opacity;
-  background: linear-gradient(90deg, #4be2c4 0%, #9ff8c8 60%, #e8ff00 100%);
+  --phrase-gradient: linear-gradient(90deg, #4be2c4 0%, #9ff8c8 60%, #e8ff00 100%);
+  color: transparent;
+}
+.phraseText [data-proximity-source] {
+  background: var(--phrase-gradient);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+}
+.proximityLine {
+  position: relative;
+  display: inline-block;
+}
+.proximityOverlay {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.proximityLine > [data-proximity-replaced] {
+  opacity: 0;
+}
+.proximityLine > [data-proximity-replaced] + .proximityOverlay {
+  visibility: visible;
+}
+.proximityGlyph {
+  position: absolute;
+  top: 0;
+}
+.phraseText .proximityGlyph {
+  background-color: #e8ff00;
+  background-image: var(--phrase-gradient);
+  background-repeat: no-repeat;
+  background-size: var(--proximity-gradient-width) 100%;
+  background-position: var(--proximity-gradient-offset) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 .description {
   font-family: var(--font-poppins), sans-serif;
@@ -308,14 +340,28 @@
     transform: translateY(0);
   }
 }
+@media (min-width: 1121px) {
+  .hero {
+    padding-inline: 0;
+  }
+  .inner,
+  header .desktopFrame {
+    width: 91%;
+    max-width: 1760px;
+    padding-inline: 0;
+  }
+  .inner {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    gap: clamp(28px, 2.2vw, 40px);
+  }
+  .copy h1 {
+    font-size: clamp(46px, 4.8vw, 69px);
+  }
+}
 @media (min-width: 1500px) {
   .inner {
     padding-top: 72px;
     padding-bottom: 72px;
-    gap: 64px;
-  }
-  .copy h1 {
-    font-size: 56px;
   }
 }
 @media (max-width: 1120px) {

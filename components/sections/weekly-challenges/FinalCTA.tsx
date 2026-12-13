@@ -51,11 +51,11 @@ export function FinalCTA() {
   href="https://discord.gg/2p9JYTwbd"
   target="_blank"
   rel="noopener noreferrer"
-  className="px-8 py-4 border border-[#eab308]/30 bg-[#eab308]/5 text-[#eab308] hover:bg-[#eab308]/10 transition-all font-mono font-bold text-xs md:text-sm tracking-[0.2em] flex items-center justify-center whitespace-nowrap"
+  className="cursor-target px-8 py-4 border border-[#eab308]/30 bg-[#eab308]/5 text-[#eab308] hover:bg-[#eab308]/10 transition-all font-mono font-bold text-xs md:text-sm tracking-[0.2em] flex items-center justify-center whitespace-nowrap"
 >
   [ JOIN DISCORD ]
 </a>
-          <a href="https://www.reddit.com/r/TSECCodeCell/" target="_blank" className="px-8 py-4 border border-white/20 bg-white/5 text-white/90 hover:bg-white/10 transition-all font-mono font-bold text-xs md:text-sm tracking-[0.2em] flex items-center justify-center whitespace-nowrap">
+          <a href="https://www.reddit.com/r/TSECCodeCell/" target="_blank" className="cursor-target px-8 py-4 border border-white/20 bg-white/5 text-white/90 hover:bg-white/10 transition-all font-mono font-bold text-xs md:text-sm tracking-[0.2em] flex items-center justify-center whitespace-nowrap">
             [ REDDIT ]
           </a>
         </motion.div>

@@ -33,7 +33,7 @@ function OpenAction({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center justify-center gap-2 border border-[#D9A404] bg-[#D9A404]/10 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A404] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
+      className="cursor-target inline-flex items-center justify-center gap-2 border border-[#D9A404] bg-[#D9A404]/10 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A404] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
     >
       {label} <ArrowRight size={13} />
     </Link>
@@ -112,7 +112,7 @@ export default function SeatGate({ seat, gates }: { seat: SeatState; gates: Acti
         </p>
         <button
           onClick={() => (window.location.href = LOGIN_URL)}
-          className="mt-6 inline-flex cursor-pointer items-center gap-2 border border-[#D9A404] bg-[#D9A404]/10 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A404] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
+          className="cursor-target mt-6 inline-flex cursor-pointer items-center gap-2 border border-[#D9A404] bg-[#D9A404]/10 px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9A404] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
         >
           <LogIn size={14} />
           Sign in with Google
@@ -152,7 +152,7 @@ export default function SeatGate({ seat, gates }: { seat: SeatState; gates: Acti
           href={WHATSAPP_GROUP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 border px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
+          className="cursor-target mt-5 inline-flex items-center gap-2 border px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-[#D9A404] hover:text-[#05070C]"
           style={{ borderColor: GOLD, color: GOLD }}
         >
           <MessageCircle size={14} />

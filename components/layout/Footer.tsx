@@ -51,12 +51,12 @@ export default function Footer() {
             </h3>
             <ul className="flex flex-col gap-3 font-sans text-[13px] text-[#8A8880]">
               <li>
-                <Link href="/events/weekly-challenges" className="hover:text-[#E8FF00] transition-colors duration-200">
+                <Link href="/events/weekly-challenges" className="cursor-target hover:text-[#E8FF00] transition-colors duration-200">
                   Weekly Challenges
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className="hover:text-[#E8FF00] transition-colors duration-200">
+                <Link href="/about-us" className="cursor-target hover:text-[#E8FF00] transition-colors duration-200">
                   About Us
                 </Link>
               </li>
@@ -73,7 +73,7 @@ export default function Footer() {
                 href="https://www.youtube.com/channel/UCPPF2ezbCXV10fROZRiobfg"
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 border border-[#222222] hover:border-[#FF0000] flex items-center justify-center bg-[#111111] transition-all duration-300 group"
+                className="cursor-target w-10 h-10 border border-[#222222] hover:border-[#FF0000] flex items-center justify-center bg-[#111111] transition-all duration-300 group"
                 title="YouTube"
               >
                 <Youtube size={18} className="text-[#8A8880] group-hover:text-[#FF0000] transition-colors" />
@@ -82,7 +82,7 @@ export default function Footer() {
                 href="https://www.instagram.com/tseccodecell/"
                 target="_blank"
                 rel="noreferrer"
-                className="w-10 h-10 border border-[#222222] hover:border-[#E1306C] flex items-center justify-center bg-[#111111] transition-all duration-300 group"
+                className="cursor-target w-10 h-10 border border-[#222222] hover:border-[#E1306C] flex items-center justify-center bg-[#111111] transition-all duration-300 group"
                 title="Instagram"
               >
                 <Instagram size={18} className="text-[#8A8880] group-hover:text-[#E1306C] transition-colors" />
@@ -99,7 +99,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => setIsPrivacyOpen(true)}
-                  className="cursor-pointer text-left hover:text-[#F0EDE6] transition-colors focus:outline-none"
+                  className="cursor-target cursor-pointer text-left hover:text-[#F0EDE6] transition-colors focus:outline-none"
                 >
                   Privacy Policy
                 </button>
@@ -107,7 +107,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/codeofconduct"
-                  className="hover:text-[#F0EDE6] transition-colors duration-200"
+                  className="cursor-target hover:text-[#F0EDE6] transition-colors duration-200"
                 >
                   Code of Conduct
                 </Link>

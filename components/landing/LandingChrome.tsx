@@ -90,7 +90,7 @@ export function LandingFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footerTop}>
-        <Link href="/" className={styles.brand}>
+        <Link href="/" className={`${styles.brand} cursor-target`}>
           <Image src="/logo.png" alt="" width={38} height={42} />
           <span>
             TSEC<span>CODECELL</span>
@@ -107,6 +107,7 @@ export function LandingFooter() {
             target="_blank"
             rel="noreferrer"
             aria-label="CodeCell on Instagram"
+            className="cursor-target"
           >
             <Instagram size={20} />
           </a>
@@ -115,6 +116,7 @@ export function LandingFooter() {
             target="_blank"
             rel="noreferrer"
             aria-label="CodeCell on YouTube"
+            className="cursor-target"
           >
             <Youtube size={21} />
           </a>
@@ -123,10 +125,10 @@ export function LandingFooter() {
       <div className={styles.footerBottom}>
         <span>© {new Date().getFullYear()} TSEC CodeCell</span>
         <div>
-          <Link href="/events/weekly-challenges">Weekly challenges</Link>
-          <Link href="/about-us">About us</Link>
-          <button onClick={() => setPrivacyOpen(true)}>Privacy policy</button>
-          <Link href="/codeofconduct">Code of conduct</Link>
+          <Link href="/events/weekly-challenges" className="cursor-target">Weekly challenges</Link>
+          <Link href="/about-us" className="cursor-target">About us</Link>
+          <button onClick={() => setPrivacyOpen(true)} className="cursor-target">Privacy policy</button>
+          <Link href="/codeofconduct" className="cursor-target">Code of conduct</Link>
         </div>
         <span>Made of people. Powered by code.</span>
       </div>

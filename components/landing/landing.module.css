@@ -1273,3 +1273,327 @@
 .hackCornerArrow {
   z-index: 2;
 }
+.stats > div {
+  transition: border-color 0.3s ease;
+}
+
+.stats > div strong {
+  display: inline-block;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.stats > div:hover strong {
+  color: #c5ed72;
+  transform: translateY(-3px);
+}
+
+.textLink {
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.textLink svg {
+  transition: transform 0.3s ease;
+}
+
+.textLink:hover svg {
+  transform: translate(4px, -4px);
+}
+
+/* TSEC Hacks feature interaction */
+
+.hackFeature {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.hackVisual {
+  overflow: hidden;
+}
+
+.hackVisual img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hackFeature:hover .hackVisual img {
+  transform: scale(1.045);
+}
+
+.hackFeature:hover {
+  transform: translateY(-5px);
+}
+
+.hackCornerArrow {
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.hackFeature:hover .hackCornerArrow {
+  transform: translate(5px, -5px);
+}
+
+/* Secondary event card interactions */
+
+.challengeCard,
+.workshopCard {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.challengeCard:hover,
+.workshopCard:hover {
+  transform: translateY(-5px);
+}
+
+/* Weekly challenge bars */
+
+.challengeArt span {
+  transform-origin: bottom;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.challengeCard:hover .challengeArt span {
+  transform: scaleY(1.12);
+}
+
+/* Workshop geometric shapes */
+
+.workshopArt > div {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workshopCard:hover .workshopArt > div:nth-child(1) {
+  transform: translate(-5px, -4px);
+}
+
+.workshopCard:hover .workshopArt > div:nth-child(2) {
+  transform: translate(4px, 3px);
+}
+
+.workshopCard:hover .workshopArt > div:nth-child(3) {
+  transform: translate(5px, -3px);
+}
+
+/* Workshop plus icon */
+
+.workshopArt svg {
+  transition: transform 0.4s ease;
+}
+
+.workshopCard:hover .workshopArt svg {
+  transform: rotate(90deg);
+}
+
+/* Card arrows */
+
+.eventCardTop svg {
+  transition: transform 0.3s ease;
+}
+
+.challengeCard:hover .eventCardTop svg,
+.workshopCard:hover .eventCardTop svg {
+  transform: translate(4px, -4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challengeCard,
+  .workshopCard,
+  .challengeArt span,
+  .workshopArt > div,
+  .workshopArt svg,
+  .eventCardTop svg {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Gallery image interactions */
+
+.galleryPhoto {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.galleryPhoto img {
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+
+.galleryPhoto:hover img {
+  transform: scale(1.045);
+  filter: brightness(1.08);
+}
+
+/* Gallery overlay */
+
+.photoOverlay {
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s ease;
+}
+
+.galleryPhoto:hover .photoOverlay {
+  opacity: 1;
+}
+
+.photoOverlay > span:first-child {
+  transition: transform 0.35s ease;
+}
+
+.galleryPhoto:hover .photoOverlay > span:first-child {
+  transform: translateY(-4px);
+}
+
+.photoOverlay svg {
+  transition: transform 0.35s ease;
+}
+
+.galleryPhoto:hover .photoOverlay svg {
+  transform: rotate(45deg);
+}
+
+/* Gallery navigation */
+
+.galleryControls button {
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.galleryControls button:hover {
+  transform: translateY(-2px);
+  background: rgba(180, 220, 140, 0.12);
+}
+
+.galleryControls button svg {
+  transition: transform 0.25s ease;
+}
+
+.galleryControls button:hover:first-child svg {
+  transform: translateX(-3px);
+}
+
+.galleryControls button:hover:last-child svg {
+  transform: translateX(3px);
+}
+
+/* Lightbox controls */
+
+.lightbox button {
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lightbox button:hover {
+  transform: scale(1.06);
+}
+
+.sponsorLogo img {
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.sponsorLogo:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.socialLinks a {
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.socialLinks a:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleryPhoto img,
+  .photoOverlay,
+  .photoOverlay svg,
+  .photoOverlay > span:first-child,
+  .galleryControls button,
+  .galleryControls button svg,
+  .lightbox button,
+  .sponsorLogo img,
+  .socialLinks a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.desktopNav a {
+  position: relative;
+}
+
+.desktopNav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent, #b7f774);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.desktopNav a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.finalButton {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background 250ms ease;
+}
+
+.finalButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(183, 247, 116, 0.16);
+}
+
+.desktopNav a:focus-visible,
+.finalButton:focus-visible,
+.socialLinks a:focus-visible {
+  outline: 2px solid #b7f774;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktopNav a::after,
+  .finalButton {
+    transition: none;
+  }
+
+  .desktopNav a:hover::after {
+    transform: none;
+  }
+
+  .finalButton:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

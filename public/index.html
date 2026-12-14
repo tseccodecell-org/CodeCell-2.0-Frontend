@@ -1536,19 +1536,21 @@ fill('ln1',S);fill('ln2',J);
 /* strips: drift on their own, pause on hover, and scroll or drag by hand */
 {const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.strip').forEach(st=>{
- const dir=st.classList.contains('rev')?-1:1;let hover=false,hold=false,drag=false,sx=0,sl=0,t,pos=0;
+ const dir=st.classList.contains('rev')?-1:1;let hover=false,hold=false,drag=false,sx=0,sl=0,t,pos=0,want=0;
  const half=()=>st.scrollWidth/2;
- const wrap=()=>{const h=half();if(h<=0)return;if(st.scrollLeft>=h)st.scrollLeft-=h;else if(st.scrollLeft<=0)st.scrollLeft+=h};
- requestAnimationFrame(()=>{st.scrollLeft=half()/2;pos=st.scrollLeft});
+ /* want = where the drift last put the strip; a scroll anywhere else is the visitor (or their momentum), so the drift waits */
+ const shift=d=>{st.scrollLeft+=d;pos+=d;want+=d};
+ const wrap=()=>{const h=half();if(h<=0)return;if(st.scrollLeft>=h)shift(-h);else if(st.scrollLeft<=0)shift(h)};
+ requestAnimationFrame(()=>{st.scrollLeft=Math.round(half()/2);pos=want=st.scrollLeft});
  const pauseFor=()=>{hold=true;clearTimeout(t);t=setTimeout(()=>hold=false,1800)};
  st.addEventListener('mouseenter',()=>hover=true);st.addEventListener('mouseleave',()=>{hover=false;drag=false;st.classList.remove('drag')});
  st.addEventListener('wheel',pauseFor,{passive:true});st.addEventListener('touchstart',pauseFor,{passive:true});st.addEventListener('touchmove',pauseFor,{passive:true});
  st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;sx=e.clientX;sl=st.scrollLeft;st.classList.add('drag')});
  window.addEventListener('pointermove',e=>{if(!drag)return;st.scrollLeft=sl-(e.clientX-sx)});
  window.addEventListener('pointerup',()=>{if(drag){drag=false;st.classList.remove('drag');pauseFor()}});
- st.addEventListener('scroll',wrap,{passive:true});
+ st.addEventListener('scroll',()=>{wrap();if(!drag&&Math.abs(st.scrollLeft-want)>3)pauseFor()},{passive:true});
  st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){st.scrollBy({left:240,behavior:'smooth'});pauseFor()}if(e.key==='ArrowLeft'){st.scrollBy({left:-240,behavior:'smooth'});pauseFor()}});
- const tick=()=>{if(!RM&&!hover&&!hold&&!drag&&!document.getElementById('v-about').hidden){pos+=dir*.7;st.scrollLeft=pos;wrap();if(Math.abs(st.scrollLeft-pos)>2)pos=st.scrollLeft}else pos=st.scrollLeft;requestAnimationFrame(tick)};
+ const tick=()=>{if(!RM&&!hover&&!hold&&!drag&&!document.getElementById('v-about').hidden){pos+=dir*.7;const v=Math.round(pos);if(v!==want){want=v;st.scrollLeft=v;wrap()}}else pos=want=st.scrollLeft;requestAnimationFrame(tick)};
  requestAnimationFrame(tick)})}
 /* countdown to TSEC Hacks registrations: 1 Jan 2027, 00:00 IST */
 const T=new Date('2027-01-01T00:00:00+05:30').getTime();

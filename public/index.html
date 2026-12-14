@@ -1966,9 +1966,22 @@ const sched=()=>{clearTimeout(timer);if(snd||!live||document.hidden)return;timer
 D.forEach((d,k)=>d.onclick=()=>go(k));
 wall.addEventListener('click',e=>{const w=e.target.closest('.wf');if(!w)return;const k=stops.indexOf(+w.dataset.i);if(k>=0)go(k)});
 const sync=()=>{if(!snd||au.paused)return;const t=au.currentTime,k=t>=END?S.length:Math.floor(t/STEP);if(k!==cur)go(k,true);requestAnimationFrame(sync)};
-const setS=on=>{snd=on;btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'Sound on':'Play with sound';
- if(on){clearTimeout(timer);au.currentTime=0;go(0,true);au.play().then(()=>requestAnimationFrame(sync)).catch(()=>setS(false))}else{au.pause();sched()}};
-btn.onclick=()=>setS(!snd);au.addEventListener('play',()=>requestAnimationFrame(sync));
+/* Sound is on by default. Browsers only allow it after the visitor's first click, tap or key press, so it starts then
+   (or when the wall comes into view after that). Muting is remembered. */
+let want=true,unlocked=false;try{want=localStorage.getItem('cc-wall-sound')!=='off'}catch(_){}
+const label=()=>{const on=want;btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'Sound on':'Play with sound';btn.setAttribute('aria-label',on?'Mute the music':'Play the music')};
+const setS=(on,here)=>{snd=on;
+ if(on){clearTimeout(timer);const k=here&&cur>=0&&stops[cur]>=0?cur:0;au.currentTime=k*STEP;go(k,true);au.play().then(()=>{unlocked=true;requestAnimationFrame(sync)}).catch(()=>{snd=false;sched()})}else{au.pause();sched()}};
+const remember=()=>{try{localStorage.setItem('cc-wall-sound',want?'on':'off')}catch(_){}};
+btn.onclick=()=>{want=!(want&&(snd||!unlocked));remember();label();if(want)setS(true,true);else setS(false)};
+/* first gesture anywhere: start if the wall is on screen, otherwise unlock the audio quietly so it can start when the wall is */
+const GEST=['pointerup','touchend','keydown','click'];
+const first=e=>{if(unlocked||!want||e.target.closest&&e.target.closest('#fwsnd'))return;
+ if(live){setS(true,true);return}
+ au.muted=true;au.play().then(()=>{if(!snd)au.pause();au.muted=false;unlocked=true}).catch(()=>{au.muted=false})};
+GEST.forEach(n=>document.addEventListener(n,first,true));
+label();
+au.addEventListener('play',()=>requestAnimationFrame(sync));
 const hold=()=>{if(!snd)return;if(live&&!document.hidden)au.play().catch(()=>{});else au.pause()};
 document.addEventListener('visibilitychange',hold);
 st.addEventListener('mouseleave',()=>{hover=false;sched()});
@@ -1977,6 +1990,7 @@ let loaded=false;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!loaded){loaded=true;wall.querySelectorAll('img[data-src]').forEach(im=>im.src=im.dataset.src)}},{rootMargin:'700px 0px'}).observe(st);
 new IntersectionObserver(es=>{const e=es[0],was=live;live=e.isIntersecting&&e.intersectionRatio>=.3;
  hold();if(!live){clearTimeout(timer);return}if(was)return;
+ if(!snd&&want&&unlocked){setS(true,true);return}
  if(snd)return;clearTimeout(timer);
  if(cur<0){wall.style.transition='none';go(stops.length-1);wall.offsetWidth;wall.style.transition='';clearTimeout(timer)}
  timer=setTimeout(()=>{if(!snd)go(stops[cur]<0?0:cur+1)},stops[cur]<0?600:1000)},{threshold:[0,.3,.6]}).observe(st);

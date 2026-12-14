@@ -482,6 +482,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wlv.e{color:#8fe3c8;background:#2bb3a31c}.wlv.m{color:#f2b36b;background:#e08a3c1f}.wlv.h{color:#ff9b8a;background:#e0533c1f}
 @media(max-width:900px){.whg{grid-template-columns:1fr}}
 </style>
+<style>
+#v-wc .prose ul,#v-wc .prose ol{color:var(--muted);font-size:17px;max-width:68ch;padding-left:22px}
+#v-wc .prose pre:not(.io pre){background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto;font:14px/1.5 var(--mono)}
+#v-wc .prose pre code{background:none;padding:0;border-radius:0}
+#v-wc .prose .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+#v-wc .prose .katex{color:var(--ink)}
+#v-wc .prose table{border-collapse:collapse;margin:12px 0;font-size:15px;color:var(--muted)}
+#v-wc .prose th,#v-wc .prose td{border:1px solid var(--line);padding:6px 10px}
+#v-wc .smpn{margin:-2px 0 18px}#v-wc .smpn p{font-size:15px}
+#v-wc .ldg{color:var(--faint)}
+#v-wc #ed{text-align:left}
+#v-wc #ed h1,#v-wc #ed h2,#v-wc #ed h3{font:600 15px var(--mono);color:var(--sky);margin:28px 0 10px}
+#v-wc #ed h1{font-size:18px;color:var(--ink);margin-top:8px}
+#v-wc .side small{display:block;margin-top:14px;color:var(--faint);font-size:12.5px}
+</style>
 </head>
 <body>
 
@@ -1625,11 +1640,15 @@ const THEMES={
 };
 
 const ph=t=>`<span class="ph">${t}</span>`;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const LV=(t,d)=>d?`<i>${t.diff[d]}</i>${d[0].toUpperCase()+d.slice(1)}`:ph('level');
-const TG=p=>p.tags.length?p.tags.join(', '):ph('topics');
+const TG=p=>p.tags.join(', ');
 const pad=n=>String(n).padStart(2,'0');
 const TAGS=[['math','greedy'],['arrays','two pointers'],['graphs','bfs'],['dp']];
 const LVL=['easy','medium','medium','hard'];
+/* Season 1 problems, from the Weekly Challenges database: [week, letter, title, difficulty, points, time limit ms, memory MB,
+   special judge, solved by, acceptance %, has editorial]. Statements, samples and editorials are in data/problems/<id>.json. */
+const S1P=[[1,"A","Glass of Milk","easy",100,2000,256,0,132,37,1],[1,"B","Peer Politics","easy",100,2000,256,0,60,17,1],[1,"C","Sharma Loves Infinity","medium",200,2000,256,0,84,31,1],[1,"D","The Big Number","medium",400,2000,256,0,34,26,1],[1,"E","Not Fibonacci","medium",400,2000,256,0,36,23,1],[2,"A","Chain Reaction","easy",100,2000,256,0,66,64,1],[2,"B","Northern Frontier Logistics","easy",200,2000,256,0,41,51,1],[2,"C","Omkar's Pet Cat","medium",300,2000,256,0,26,28,0],[2,"D","Tokyo Drift","medium",300,2000,256,0,27,25,1],[2,"E","Mjolnir's Worthiness","medium",500,2000,256,0,9,13,1],[3,"A","Champak in Escape Room","easy",100,2000,256,0,39,49,1],[3,"B","Monsoon Break","easy",200,2000,256,0,36,59,1],[3,"C","Naruto’s Teleportation Training","medium",300,2000,256,0,32,66,1],[3,"D","Waah Shampy Waah (Special)","medium",400,2000,256,1,24,30,1],[3,"E","Shloka and the Broken Lift","medium",500,2000,256,0,10,17,1],[4,"A","The Mountain Signal","easy",100,2000,256,0,16,11,0],[4,"B","The Moving Staircases of Hogwarts","easy",200,2000,256,0,21,53,1],[4,"C","Last Delivery Difficulty","medium",200,2000,256,0,7,10,1],[4,"D","CodeCrafters' Pipeline Overload","medium",300,2000,256,1,16,41,1],[4,"E","CodeCrafters' Memory Optimization","medium",400,2000,256,0,13,68,1],[5,"A","Mikasa's Race to Coast","easy",100,2000,256,0,13,61,0],[5,"B","Git Archaeologist","easy",300,2000,256,0,5,16,0],[5,"C","Aryan's Satellite Control","medium",400,2000,256,0,13,45,0],[5,"D","Darryl's Verdict Rush","hard",600,2000,256,0,9,29,0],[5,"E","Odysseus and the Bag of Winds","hard",700,2000,256,0,4,33,0],[6,"A","Mimi and Primes","medium",400,2000,256,0,17,30,0],[6,"B","Kafka Ka Kalesh","medium",600,2000,256,0,15,37,0],[6,"C","AC-tually Cold Enough?","medium",600,2000,256,0,9,60,0],[6,"D","Ocean Rescue","hard",800,2000,256,0,8,89,0],[6,"E","Jamboree Frog Challenge","hard",1000,2000,256,0,3,8,0]].map(([week,letter,title,diff,pts,tl,ml,spj,solved,acc,ed])=>({id:`S01W${week}${letter}`,letter,week,title,diff,pts,tl,ml,spj,solved,acc,ed,tags:[]}));
 const mkWeeks=(s,n)=>Array.from({length:n},(_,w)=>({n:w+1,stats:{},problems:LVL.map((d,i)=>({id:`S${pad(s)}W${w+1}${'ABCD'[i]}`,letter:'ABCD'[i],week:w+1,diff:d,tags:TAGS[(i+w)%4]}))}));
 
 /* ======================================================================
@@ -1644,7 +1663,7 @@ const SEASONS=[
      rest:['Krishna Phirke','Shadab Khan','Soham Shirke','Aakash Kshirsagar','Kunal Sawant','Angell Gandhi','Arpeet Ambulkar','Lavesh Sachdev','Lubaib Mir','Mohammed Shaaz Memon','Tanishq Kaushal'],
      pics:{group:'img/s1/group.jpg',day:['01','02','03','04','05'].map(n=>`img/s1/f${n}.jpg`),win:'img/s1/top1w.jpg',top:[1,2,3,4,5].map(k=>`img/s1/top${k}.jpg`),full:[1,2,3,4,5].map(k=>`img/s1/top${k}-full.jpg`)},
      problems:[['A','Bag It Up',9],['B','Exponential Growth',8],['C','Without My Consent',1],['D','Darryl and His Anime',6],['E','Kuchu Puchu',0]]},
-   weeks:WK1.map(([d,note,act,sub],w)=>({n:w+1,dates:d,note,stats:{act,sub},problems:'ABCDE'.split('').map(l=>({id:`S01W${w+1}${l}`,letter:l,week:w+1,diff:null,tags:[]}))})),
+   weeks:WK1.map(([d,note,act,sub],w)=>({n:w+1,dates:d,note,stats:{act,sub},problems:S1P.filter(p=>p.week===w+1)})),
    prizes:[['₹20K','Cash prizes for the top five, from ₹6,000 down to ₹2,000'],['Top 3','CodeCrafters subscriptions'],['667','Wolfram Alpha subscriptions for registered players'],['11','Finalists applied for VisionX and Engaze internships']],
    facts:[['3,195','submissions judged across the six online weeks'],['590','test submissions by our own testers before a single problem went live'],['₹0','spent on servers: AWS credits, a free Supabase plan, and a finale run off organisers’ laptops'],['98 : 97','TSEC versus everyone else in Week 1, almost a perfect split'],['202','proctoring events logged on finale day']],
    sponsors:[{name:'CodeCrafters',by:'Sponsor'},{name:'Wolfram Alpha',by:'Sponsor'},{name:'VisionX',by:'Hiring partner'},{name:'Engaze',by:'Hiring partner'}],
@@ -1681,7 +1700,7 @@ function home(){
   <div class="wmain"><div class="wmh"><b>‹</b>Season ${pad(latest.n)} · ${T(latest).name}<em>Concluded</em></div>
   <div class="wtabs"><span class="on">Weeks</span><span>Stats</span><span>Endgame</span><span>Gallery</span></div>
   <div class="wband"><span class="t">SEASON · ${latest.year}</span><span class="n">${pad(latest.n)}</span><span class="k">${T(latest).glyph}</span></div>
-  <div class="wrows"><div class="wrow"><b>A</b><span>${ph('problem title')}<small>Week 01 · math, greedy</small></span><span class="wlv e">Easy</span></div><div class="wrow"><b>B</b><span>${ph('problem title')}<small>Week 01 · arrays</small></span><span class="wlv m">Medium</span></div><div class="wrow"><b>D</b><span>${ph('problem title')}<small>Week 01 · dp</small></span><span class="wlv h">Hard</span></div></div></div></a>
+  <div class="wrows">${S1P.filter(p=>p.week===1&&'ACE'.includes(p.letter)).map(p=>`<div class="wrow"><b>${p.letter}</b><span>${esc(p.title)}<small>Week 01 · ${p.pts} points</small></span><span class="wlv ${p.diff[0]}">${p.diff[0].toUpperCase()+p.diff.slice(1)}</span></div>`).join('')}</div></div></a>
   </div></section>
   <div class="wrap">
   <section class="sec" id="seasons"><div class="sh"><span class="k">Seasons</span><div><h2>Every Season, Its Own Story</h2><p>Each edition brings its own colours, type and motif. Open a season for its weeks, numbers, winners, sponsors and photos.</p></div></div>
@@ -1703,7 +1722,7 @@ const hb=(l,w)=>`<div class="hb"><span>${l}</span><span class="tr"><i style="wid
 
 function week(s,w,on){
   const t=T(s);
-  const list=w.problems.length?`<ul class="pl">${w.problems.map(p=>`<li><a href="#problem-${p.id}"><span class="l">${p.letter}</span><span><span class="t">${ph(p.letter+' title')}</span><span class="tgs">${TG(p)}</span></span><span class="lvl">${LV(t,p.diff)}</span></a></li>`).join('')}</ul>`
+  const list=w.problems.length?`<ul class="pl">${w.problems.map(p=>`<li><a href="#problem-${p.id}"><span class="l">${p.letter}</span><span><span class="t">${esc(p.title)}</span><span class="tgs">${p.pts} points · solved by ${p.solved}</span></span><span class="lvl">${LV(t,p.diff)}</span></a></li>`).join('')}</ul>`
     :`<p class="wait"><b>Problems unlock when the week opens</b>Four to six problems, Easy to Hard.</p>`;
   const st=w.stats?`<div class="ws"><dl><div><dt>Active players</dt><dd>${w.stats.act}</dd></div><div><dt>Submissions</dt><dd>${w.stats.sub.toLocaleString('en-IN')}</dd></div><div><dt>Per player</dt><dd>${(w.stats.sub/w.stats.act).toFixed(1)}</dd></div><div><dt>Problems</dt><dd>${w.problems.length}</dd></div></dl>
     ${w.note?`<p class="wnote">${w.note}</p>`:''}</div>`
@@ -1736,7 +1755,7 @@ function season(s){
    <h1>Season <em>${pad(s.n)}</em></h1>
    <div class="meta"><span class="badge${up?' up':''}">${s.status.toUpperCase()}</span><span><b>${s.year??'Year to be announced'}</b></span><span>${t.name}</span>${s.launch?`<span>Launched at ${s.launch}</span>`:''}${s.finale.date?`<span>Finale ${s.finale.date}</span>`:''}</div>
    <p class="lede">${t.lede}</p>
-   <div class="sfig"><div><b>${ph('N')}</b><span>Participants</span></div><div><b>${up?ph('N'):pad(s.weeks.length)}</b><span>Weekly sets</span></div><div><b>${ph('N')}</b><span>Problems</span></div><div><b>${s.finale.cut??ph('N')}</b><span>Finalists</span></div><div><b>${up?ph('₹'):'₹20K'}</b><span>Cash pool</span></div></div>
+   <div class="sfig"><div><b>${ph('N')}</b><span>Participants</span></div><div><b>${up?ph('N'):pad(s.weeks.length)}</b><span>Weekly sets</span></div><div><b>${s.problems??ph('N')}</b><span>Problems</span></div><div><b>${s.finale.cut??ph('N')}</b><span>Finalists</span></div><div><b>${up?ph('₹'):'₹20K'}</b><span>Cash pool</span></div></div>
   </div></header>${chess?'-->':''}
   <div class="wrap">
   ${(()=>{
@@ -1770,22 +1789,20 @@ function season(s){
 
 /* ---------- library ---------- */
 function library(){
-  const tags=[...new Set(allP.flatMap(p=>p.tags))];
-  return `<div class="wrap"><header class="ph1"><h1>Problem library</h1><p>Every problem from every season, with its statement, samples and editorial. Filter by season, week, difficulty or topic.</p></header>
-  <div class="tools"><input id="q" type="search" placeholder="Search by title or tag" aria-label="Search problems">
+  return `<div class="wrap"><header class="ph1"><h1>Problem library</h1><p>Every problem from every season, with its statement, samples and editorial. Filter by season, week or difficulty.</p></header>
+  <div class="tools"><input id="q" type="search" placeholder="Search by title" aria-label="Search problems">
   <select id="fs" aria-label="Season"><option value="">All seasons</option>${live.map(s=>`<option value="${s.n}">Season ${pad(s.n)}</option>`).join('')}</select>
   <select id="fw" aria-label="Week"><option value="">All weeks</option>${[1,2,3,4,5,6].map(w=>`<option value="${w}">Week ${w}</option>`).join('')}</select>
   <select id="fd" aria-label="Difficulty"><option value="">Any difficulty</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></div>
-  <div class="tg" id="tg"><button class="on" data-t="">All topics</button>${tags.map(x=>`<button data-t="${x}">${x}</button>`).join('')}</div>
-  <div class="lib scroll"><table class="stack"><thead><tr><th>Problem</th><th>Season</th><th>Week</th><th>Difficulty</th><th>Topics</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="lib scroll"><table class="stack"><thead><tr><th>Problem</th><th>Season</th><th>Week</th><th>Difficulty</th><th>Points</th><th>Solved by</th></tr></thead><tbody id="rows"></tbody></table></div>
   <div class="lmw"><button type="button" class="lmore" id="lmore" hidden></button></div><p class="cnt" id="cnt"></p><div id="none" hidden><p class="blank"><b>No problems match</b>Clear a filter or try another topic.</p></div>
   </div>`;
 }
 let LIM=10;
 function rows(e){if(e!=='more')LIM=10;
-  const q=document.getElementById('q').value.toLowerCase().trim(),fs=document.getElementById('fs').value,fw=document.getElementById('fw').value,fd=document.getElementById('fd').value,tg=document.querySelector('#tg .on').dataset.t;
-  const L=allP.filter(p=>(!fs||p.season==fs)&&(!fw||p.week==fw)&&(!fd||p.diff===fd)&&(!tg||p.tags.includes(tg))&&(!q||(p.tags.join(' ')).includes(q)||p.id.toLowerCase().includes(q)));
-  document.getElementById('rows').innerHTML=L.slice(0,LIM).map(p=>{const s=by(p.season),t=T(s);return `<tr><td><a class="t" href="#problem-${p.id}">${p.letter} · ${ph('title')}</a></td><td><span class="sz" style="${sv(s)}"><i></i>S${pad(s.n)}</span></td><td class="num">W${p.week}</td><td><span class="lv">${LV(t,p.diff)}</span></td><td class="tags">${TG(p)}</td></tr>`}).join('');
+  const q=document.getElementById('q').value.toLowerCase().trim(),fs=document.getElementById('fs').value,fw=document.getElementById('fw').value,fd=document.getElementById('fd').value;
+  const L=allP.filter(p=>(!fs||p.season==fs)&&(!fw||p.week==fw)&&(!fd||p.diff===fd)&&(!q||p.title.toLowerCase().includes(q)||p.id.toLowerCase().includes(q)));
+  document.getElementById('rows').innerHTML=L.slice(0,LIM).map(p=>{const s=by(p.season),t=T(s);return `<tr><td><a class="t" href="#problem-${p.id}">${p.letter} · ${esc(p.title)}</a></td><td><span class="sz" style="${sv(s)}"><i></i>S${pad(s.n)}</span></td><td class="num">W${p.week}</td><td><span class="lv">${LV(t,p.diff)}</span></td><td class="num">${p.pts}</td><td class="num">${p.solved}</td></tr>`}).join('');
   const sh=Math.min(LIM,L.length),lm=document.getElementById('lmore'),left=L.length-sh;lm.hidden=left<=0;lm.textContent=`Show ${Math.min(10,left)} more`;lm.onclick=()=>{LIM+=10;rows('more')};
   document.getElementById('cnt').textContent=`Showing ${sh} of ${L.length} problems`;
   document.getElementById('none').hidden=L.length>0;
@@ -1796,17 +1813,31 @@ function problem(id){
   const p=allP.find(x=>x.id===id);
   if(!p)return `<div class="wrap" style="padding:96px 28px"><p class="blank"><b>Problem not found</b><a class="more" href="#library">Back to the library</a></p></div>`;
   const s=by(p.season),t=T(s),k=allP.indexOf(p),pv=allP[k-1],nx=allP[k+1];
-  const io=n=>`<div class="io"><div><div class="h">Sample input ${n}<button class="cp" data-copy>Copy</button></div><pre>‹sample input ${n}›</pre></div><div><div class="h">Sample output ${n}<button class="cp" data-copy>Copy</button></div><pre>‹sample output ${n}›</pre></div></div>`;
-  return `<div class="wrap"><header class="ph1" style="padding-top:40px"><p class="k"><a href="#weekly-challenges">Seasons</a> / <a href="#season-${s.n}">Season ${pad(s.n)}</a> / Week ${p.week} / Problem ${p.letter}</p>
-  <h1 style="font-size:clamp(36px,5.4vw,64px);margin-top:22px">${p.letter}. ${ph('problem title')}</h1>
-  <p style="font-size:15px;margin-top:16px"><span class="sz" style="${sv(s)}"><i></i>Season ${pad(s.n)} · ${t.name}</span> &nbsp; <span class="tags">${TG(p)}</span></p>
-  <dl class="pspec"><div><dt>Difficulty</dt><dd><span class="lv">${LV(t,p.diff)}</span></dd></div><div><dt>Points</dt><dd>${ph('pts')}</dd></div><div><dt>Time limit</dt><dd>${ph('TL')} s</dd></div><div><dt>Memory limit</dt><dd>${ph('ML')} MB</dd></div><div><dt>Checker</dt><dd>${ph('exact / special')}</dd></div></dl></header>
-  <div class="pg"><article class="prose"><h2>Statement</h2><p>${ph('statement')}</p><h2>Input</h2><p>${ph('input format')}</p><h2>Output</h2><p>${ph('output format')}</p>
-   <h2>Constraints</h2><ul><li><code>1 ≤ n ≤ ‹bound›</code></li><li>${ph('constraint')}</li></ul><h2>Samples</h2>${io(1)}${io(2)}
-   <h2>Editorial</h2><div class="spoil" id="spoil"><p>The editorial explains the intended solution. Give the problem a real try first.</p><button class="ghost" id="reveal">Reveal editorial</button><div id="ed" hidden><p><b style="color:var(--ink)">Editorial by ${ph('setter')}</b></p><p>${ph('editorial')}</p><p>Complexity: <code>‹O(?)›</code></p></div></div></article>
-  <aside class="side"><dl><div><dt>Solved by</dt><dd>${ph('N')}</dd></div><div><dt>Acceptance rate</dt><dd>${ph('%')}</dd></div></dl>
-  <a class="cta" href="#problem-${p.id}">Practice this problem</a><small>Opens it on the CodeCell judge.</small></aside></div>
-  <nav class="pn">${pv?`<a href="#problem-${pv.id}"><small>← Season ${pad(pv.season)} · Week ${pv.week} · ${pv.letter}</small><b>${ph('title')}</b></a>`:'<span></span>'}${nx?`<a href="#problem-${nx.id}"><small>Season ${pad(nx.season)} · Week ${nx.week} · ${nx.letter} →</small><b>${ph('title')}</b></a>`:'<span></span>'}</nav></div>`;
+  const ld='<p class="ldg">Loading…</p>';
+  queueMicrotask(()=>loadProblem(p));
+  return `<div class="wrap" data-pid="${p.id}"><header class="ph1" style="padding-top:40px"><p class="k"><a href="#weekly-challenges">Seasons</a> / <a href="#season-${s.n}">Season ${pad(s.n)}</a> / Week ${p.week} / Problem ${p.letter}</p>
+  <h1 style="font-size:clamp(36px,5.4vw,64px);margin-top:22px">${p.letter}. ${esc(p.title)}</h1>
+  <p style="font-size:15px;margin-top:16px"><span class="sz" style="${sv(s)}"><i></i>Season ${pad(s.n)} · ${t.name}</span></p>
+  <dl class="pspec"><div><dt>Difficulty</dt><dd><span class="lv">${LV(t,p.diff)}</span></dd></div><div><dt>Points</dt><dd>${p.pts}</dd></div><div><dt>Time limit</dt><dd>${p.tl/1000} s</dd></div><div><dt>Memory limit</dt><dd>${p.ml} MB</dd></div><div><dt>Checker</dt><dd>${p.spj?'Special judge':'Exact match'}</dd></div></dl></header>
+  <div class="pg"><article class="prose"><h2>Statement</h2><div id="p-st">${ld}</div><h2>Input</h2><div id="p-in"></div><h2>Output</h2><div id="p-out"></div>
+   <h2>Constraints</h2><div id="p-con"></div><h2>Samples</h2><div id="p-smp"></div>
+   <h2>Editorial</h2>${p.ed?`<div class="spoil" id="spoil"><p>The editorial explains the intended solution. Give the problem a real try first.</p><button class="ghost" id="reveal">Reveal editorial</button><div id="ed" hidden></div></div>`:'<p>No editorial was published for this problem.</p>'}</article>
+  <aside class="side"><dl><div><dt>Solved by</dt><dd>${p.solved}</dd></div><div><dt>Acceptance rate</dt><dd>${p.acc==null?'–':p.acc+'%'}</dd></div></dl>
+  <small>From Season ${pad(s.n)}'s judged submissions, test runs excluded.</small></aside></div>
+  <nav class="pn">${pv?`<a href="#problem-${pv.id}"><small>← Season ${pad(pv.season)} · Week ${pv.week} · ${pv.letter}</small><b>${esc(pv.title)}</b></a>`:'<span></span>'}${nx?`<a href="#problem-${nx.id}"><small>Season ${pad(nx.season)} · Week ${nx.week} · ${nx.letter} →</small><b>${esc(nx.title)}</b></a>`:'<span></span>'}</nav></div>`;
+}
+/* statement, samples and editorial: pre-rendered HTML (math included), fetched when the problem opens */
+const PCACHE={};
+function loadProblem(p){
+  if(!document.getElementById('katex-css')){const l=document.createElement('link');l.id='katex-css';l.rel='stylesheet';l.href='vendor/katex/katex.min.css';document.head.appendChild(l)}
+  const here=()=>document.querySelector(`[data-pid="${p.id}"]`);
+  (PCACHE[p.id]||(PCACHE[p.id]=fetch(`data/problems/${p.id}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(d=>{
+    if(!here())return;
+    const put=(id,h)=>{document.getElementById(id).innerHTML=h||'<p>–</p>'};
+    put('p-st',d.statement);put('p-in',d.input);put('p-out',d.output);put('p-con',d.constraints);
+    put('p-smp',d.samples.map((x,n)=>`<div class="io"><div><div class="h">Sample input ${n+1}<button class="cp" data-copy>Copy</button></div><pre>${esc(x.in)}</pre></div><div><div class="h">Sample output ${n+1}<button class="cp" data-copy>Copy</button></div><pre>${esc(x.out)}</pre></div></div>${x.note?`<div class="smpn">${x.note}</div>`:''}`).join(''));
+    const ed=document.getElementById('ed');if(ed)ed.innerHTML=d.editorial;
+  }).catch(()=>{delete PCACHE[p.id];if(here())document.getElementById('p-st').innerHTML='<p>Couldn’t load this problem. Check your connection and reload the page.</p>'});
 }
 
 /* ---------- records ---------- */

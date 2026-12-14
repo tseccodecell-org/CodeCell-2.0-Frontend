@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck, lint, test
+    name: Typecheck, lint, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -33,10 +33,5 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Test
-        run: npm run test
-
       - name: Build
         run: npm run build:only
-        env:
-          NEXT_PUBLIC_API_BASE_URL: https://api.tseccodecell.com

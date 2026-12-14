@@ -11,40 +11,10 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   {
-    ignores: [
-      ".next/**",
-      "out/**",
-      "build/**",
-      "node_modules/**",
-      "next-env.d.ts",
-      "CodeCell-2.0/**",
-      "LeaderboardButtons.tsx",
-    ],
+    // public/ is the static site (plain HTML with inline scripts); lint covers the Next.js host only.
+    ignores: [".next/**", "out/**", "build/**", "node_modules/**", "public/**", "next-env.d.ts"],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  {
-    rules: {
-      "react/jsx-no-comment-textnodes": "off",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        {
-          argsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
-        },
-      ],
-    },
-  },
-  {
-    files: [
-      "app/download/page.tsx",
-      "components/sections/leaderboard/LeaderboardTable.tsx",
-      "components/sections/weekly-challenges/Sponsors.tsx",
-    ],
-    rules: {
-      "@next/next/no-img-element": "off",
-    },
-  },
 ];
 
 export default eslintConfig;

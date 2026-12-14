@@ -1966,19 +1966,21 @@ const sched=()=>{clearTimeout(timer);if(snd||!live||document.hidden)return;timer
 D.forEach((d,k)=>d.onclick=()=>go(k));
 wall.addEventListener('click',e=>{const w=e.target.closest('.wf');if(!w)return;const k=stops.indexOf(+w.dataset.i);if(k>=0)go(k)});
 const sync=()=>{if(!snd||au.paused)return;const t=au.currentTime,k=t>=END?S.length:Math.floor(t/STEP);if(k!==cur)go(k,true);requestAnimationFrame(sync)};
-/* Sound is on by default. Browsers only allow it after the visitor's first click, tap or key press, so it starts then
-   (or when the wall comes into view after that). Muting is remembered. */
+/* Sound is on by default, but browsers only allow it after the visitor's first click, tap or key press (scrolling doesn't count).
+   Until then the button offers sound; after it the theme plays whenever the wall is on screen. Muting is remembered. */
 let want=true,unlocked=false;try{want=localStorage.getItem('cc-wall-sound')!=='off'}catch(_){}
-const label=()=>{const on=want;btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'Sound on':'Play with sound';btn.setAttribute('aria-label',on?'Mute the music':'Play the music')};
+const label=()=>{const on=want&&unlocked;btn.setAttribute('aria-pressed',on);btn.querySelector('span').textContent=on?'Sound on':'Play with sound';btn.setAttribute('aria-label',on?'Mute the music':'Play the music')};
 const setS=(on,here)=>{snd=on;
- if(on){clearTimeout(timer);const k=here&&cur>=0&&stops[cur]>=0?cur:0;au.currentTime=k*STEP;go(k,true);au.play().then(()=>{unlocked=true;requestAnimationFrame(sync)}).catch(()=>{snd=false;sched()})}else{au.pause();sched()}};
+ if(on){clearTimeout(timer);const k=here&&cur>=0&&stops[cur]>=0?cur:0;au.currentTime=k*STEP;go(k,true);au.play().then(()=>requestAnimationFrame(sync)).catch(e=>{if(e&&e.name==='AbortError')return;snd=false;unlocked=false;label();sched()})}else{au.pause();sched()}};
 const remember=()=>{try{localStorage.setItem('cc-wall-sound',want?'on':'off')}catch(_){}};
-btn.onclick=()=>{want=!(want&&(snd||!unlocked));remember();label();if(want)setS(true,true);else setS(false)};
-/* first gesture anywhere: start if the wall is on screen, otherwise unlock the audio quietly so it can start when the wall is */
+btn.onclick=()=>{if(want&&unlocked){want=false;remember();label();setS(false)}else{want=true;unlocked=true;remember();label();setS(true,true)}};
+/* first gesture anywhere: start if the wall is on screen; otherwise start and stop at once, which tells Safari this
+   audio may play later, when the wall scrolls into view */
 const GEST=['pointerup','touchend','keydown','click'];
 const first=e=>{if(unlocked||!want||e.target.closest&&e.target.closest('#fwsnd'))return;
+ unlocked=true;label();
  if(live){setS(true,true);return}
- au.muted=true;au.play().then(()=>{if(!snd)au.pause();au.muted=false;unlocked=true}).catch(()=>{au.muted=false})};
+ const p=au.play();au.pause();if(p&&p.catch)p.catch(()=>{})};
 GEST.forEach(n=>document.addEventListener(n,first,true));
 label();
 au.addEventListener('play',()=>requestAnimationFrame(sync));
